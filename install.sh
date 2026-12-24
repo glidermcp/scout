@@ -8,7 +8,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/glidermcp/scout/main/install.sh | sh
 #
 # Environment overrides:
-#   SCOUT_VERSION      install this version instead of the latest release
+#   SCOUT_VERSION      install this version instead of 4.4.0, the last release
 #   SCOUT_INSTALL_DIR  install directory (default: ~/.local/bin); never sudo
 #   SCOUT_BASE_URL     alternate download base (mirrors, tests)
 #   SCOUT_ALLOW_HTTP   test-only: permit a plain-http SCOUT_BASE_URL
@@ -62,13 +62,8 @@ main() {
       ;;
   esac
 
-  version="${SCOUT_VERSION:-}"
-  if [ -z "$version" ]; then
-    # Dedicated public repo -> /releases/latest is always a scout release.
-    version="$(fetch https://api.github.com/repos/glidermcp/scout/releases/latest |
-      sed -n 's/.*"tag_name": *"scout-v\([0-9][0-9.]*\)".*/\1/p' | head -n 1)"
-    [ -n "$version" ] || fail 'could not determine the latest scout version (set SCOUT_VERSION to pin one)'
-  fi
+  # Scout is frozen, so 4.4.0 stays the latest version and needs no lookup.
+  version="${SCOUT_VERSION:-4.4.0}"
   # Accept tag-shaped overrides (SCOUT_VERSION=v0.1.0 or scout-v0.1.0).
   version="${version#scout-v}"
   version="${version#v}"
