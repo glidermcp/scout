@@ -1,0 +1,28 @@
+{
+  "name": "@glidermcp/scout-darwin-x64",
+  "version": "4.4.0",
+  "description": "Prebuilt scout binary for macOS Intel.",
+  "license": "MIT",
+  "author": "Bogdan Novosad",
+  "homepage": "https://github.com/glidermcp/scout",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glidermcp/scout.git",
+    "directory": "npm/scout-darwin-x64"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "preferUnplugged": true,
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,57 @@
+[package]
+name = "scout-structural"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Scout structural tier: ast-grep patterns (tree-sitter) behind the find surface"
+
+[dependencies]
+# Exact-pinned like `fff-search`: ast-grep ships patch releases often and its
+# pattern semantics are part of scout's contract, so bumps are deliberate.
+#
+# `default-features = false` + an explicit grammar-feature list keeps only the
+# grammars we ship (the default `builtin-parser` feature pulls all ~27, which
+# would bloat the distributed binary). This works because ast-grep-language's
+# feature table references its optional grammar deps by BARE name, which
+# exposes Cargo's implicit features — verify with `cargo tree -p
+# scout-structural` after any bump (a switch to `dep:` syntax would hide them;
+# the fallback is ast-grep-core + the upstream tree-sitter crates with
+# hand-written Language impls).
+#
+# Every feature here must have a matching `grammar_for` arm (language.rs) and,
+# for the symbol outline, an `extract` arm (symbols.rs): the SupportLang enum
+# always compiles but a parser body is `#[cfg(feature)]`-gated to a panic, so a
+# `grammar_for` arm whose feature is missing compiles then panics at query time.
+#
+# `tree-sitter-typescript` provides BOTH TypeScript and Tsx — there is no
+# separate tsx feature. `tree-sitter-javascript` provides one JavaScript variant
+# that parses JSX natively (no Jsx variant). The C# feature is spelled
+# `tree-sitter-c-sharp`.
+#
+# Note: ast-grep-core keeps its default features on purpose — its `tree-sitter`
+# dependency sits behind its own default, so disabling them removes the parser.
+ast-grep-core = "=0.45.2"
+# Direct, and exact-pinned to the version `ast-grep-core` resolves so both crates
+# share one `Tree` type. Needed only to build the parser ourselves: `AstGrep::new`
+# makes its own `tree_sitter::Parser` with no hook for options, and a parse
+# deadline is the only thing that bounds error recovery on a file whose content
+# is not the language its extension claims (see `parse.rs`, issue #298).
+tree-sitter = "=0.26.13"
+ast-grep-language = { version = "=0.45.2", default-features = false, features = [
+    "tree-sitter-rust",
+    "tree-sitter-typescript",
+    "tree-sitter-c-sharp",
+    "tree-sitter-javascript",
+    "tree-sitter-python",
+    "tree-sitter-go",
+    "tree-sitter-java",
+    "tree-sitter-ruby",
+    "tree-sitter-md",
+] }
+scout-core.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,75 @@
+[package]
+name = "scout-retrieval"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Scout retrieval spine (B4): pure-Rust embeddings + local vector index, shared by semantic search and recall"
+
+[dependencies]
+# Embedding runtime — pure-Rust so it rides scout's static-musl cross-compile
+# (see adr-006). Exact-pinned like scout-structural's ast-grep: candle ships
+# frequent patch releases and the embedding output is part of the contract, so
+# bumps are deliberate. gemm (pure-Rust SIMD) is the matmul backend; BLAS/MKL/
+# Accelerate stay OFF.
+candle-core = "=0.11.1"
+candle-nn = "=0.11.1"
+candle-transformers = "=0.11.1"
+# `default-features = false` drops the C `onig` and keeps esaxx-rs's C++ backend
+# off (its `cpp` feature only rides the default `esaxx_fast`), leaving the
+# pure-Rust `fancy-regex` path — all BERT/WordPiece tokenization needs. esaxx-rs
+# is a non-optional tokenizers dep so it still appears in `cargo tree`, but with
+# `cpp` off it compiles no C/C++ (its build dir has no object files). Re-check
+# both after any bump.
+#
+# This drops onig from *scout's* tokenizers only. candle-core 0.11 carries its
+# own, non-optional `tokenizers = { features = ["onig"] }` (a second, distinct
+# tokenizers in `cargo tree`), so onig's C now compiles no matter what is set
+# here. That is fine for the release: it cross-compiles through `zig cc` the
+# same way ring and the tree-sitter grammars already do, and the static-musl
+# binary still links static (verified with `cargo zigbuild ... --target
+# x86_64-unknown-linux-musl` + `scout_elf_check.py --static`). There is no knob
+# to turn it off — candle-core hard-wires the feature — so a candle bump that
+# drops it is the only way back to an onig-free tree.
+tokenizers = { version = "=0.23.2", default-features = false, features = ["fancy-regex"] }
+# Compact binary persistence of the int8 vector records (the on-disk artifact).
+# v1 keeps vectors resident in memory and (de)serializes the whole store with
+# bincode; an mmap'd fixed-stride blob is a later optimization if RAM pressures.
+bincode = "1.3"
+scout-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[features]
+default = []
+# Apple Metal, through candle's own GPU backend — scout writes no GPU code.
+# Off by default: adr-006 keeps the CPU path as the contract on all five release
+# targets, and only a macOS-native build can link Metal.framework at all.
+#
+# A cargo feature rather than a `[target.'cfg(...)'.dependencies]` table, for two
+# measured reasons:
+#
+# 1. Cargo unifies target-specific dependency features across every `--target` in
+#    ONE invocation. With a table, `cargo build --target aarch64-apple-darwin
+#    --target x86_64-apple-darwin` links Metal into BOTH binaries. `cargo tree
+#    --target <T>` resolves one target at a time and does not show this — only
+#    `otool -L` on the built binary does.
+# 2. A table makes a CPU-only arm64 binary impossible to build, so the two arms
+#    of a Metal-vs-CPU measurement could never run on the same machine.
+#
+# The darwin release job therefore builds each target in its own invocation and
+# passes `--features metal` to the aarch64 one only.
+#
+# All three candle crates must carry it, not just candle-core. `candle-nn` gates
+# its fused-kernel `metal_fwd` implementations behind its own `metal` feature, so
+# a build that turns it on for candle-core alone still reaches the default trait
+# method and fails at the first BERT layer norm with "no metal implementation for
+# layer-norm". The kernel exists; only the feature was missing.
+metal = ["candle-core/metal", "candle-nn/metal", "candle-transformers/metal"]
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.glidermcp/scout",
+  "description": "Universal read-only code-intelligence MCP: fuzzy and strict lexical search over any repository, any language.",
+  "version": "4.4.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@glidermcp/scout",
+      "version": "4.4.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/glidermcp/scout.git",
+    "source": "github"
+  }
+}

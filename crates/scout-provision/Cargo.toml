@@ -1,0 +1,22 @@
+[package]
+name = "scout-provision"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "One-time embedding-model download and verification, shared by the semantic tier and the keep knowledge server"
+
+[dependencies]
+# A lean download crate: scout-core (SemanticConfig + the model-location trio +
+# canonical_dir) plus the HTTP client, hasher, and hex encoder. It must NOT
+# depend on scout-semantic/scout-retrieval — that would pull candle into every
+# consumer, including keep, which reuses this crate for its own model download.
+scout-core.workspace = true
+hex.workspace = true
+sha2.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,28 @@
+{
+  "name": "@glidermcp/scout-win32-x64",
+  "version": "4.4.0",
+  "description": "Prebuilt scout binary for Windows x64.",
+  "license": "MIT",
+  "author": "Bogdan Novosad",
+  "homepage": "https://github.com/glidermcp/scout",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glidermcp/scout.git",
+    "directory": "npm/scout-win32-x64"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "preferUnplugged": true,
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

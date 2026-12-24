@@ -1,0 +1,7 @@
+target/
+.glider/
+npm/*/bin/scout
+npm/*/bin/scout.exe
+npm/*/LICENSE
+node_modules/
+*.tgz

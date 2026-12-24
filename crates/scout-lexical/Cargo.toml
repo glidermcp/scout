@@ -1,0 +1,18 @@
+[package]
+name = "scout-lexical"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Scout lexical tier: fff-backed fuzzy (ranked, frecency) and strict (exhaustive, disk-verified) search"
+
+[dependencies]
+fff-search = "=0.12.1"
+regex.workspace = true
+scout-core.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

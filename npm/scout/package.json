@@ -1,0 +1,44 @@
+{
+  "name": "@glidermcp/scout",
+  "version": "4.4.0",
+  "description": "Frozen, no further releases. Local repository search for coding agents through MCP. Find text, files, declarations, and code patterns across languages, with optional semantic search.",
+  "license": "MIT",
+  "author": "Bogdan Novosad",
+  "homepage": "https://github.com/glidermcp/scout",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glidermcp/scout.git",
+    "directory": "npm/scout"
+  },
+  "bugs": {
+    "url": "https://github.com/glidermcp/scout/issues"
+  },
+  "keywords": [
+    "mcp",
+    "code-search",
+    "fuzzy-search",
+    "code-intelligence",
+    "llm"
+  ],
+  "bin": {
+    "scout": "bin/scout.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@glidermcp/scout-linux-x64": "4.4.0",
+    "@glidermcp/scout-linux-arm64": "4.4.0",
+    "@glidermcp/scout-darwin-x64": "4.4.0",
+    "@glidermcp/scout-darwin-arm64": "4.4.0",
+    "@glidermcp/scout-win32-x64": "4.4.0"
+  }
+}

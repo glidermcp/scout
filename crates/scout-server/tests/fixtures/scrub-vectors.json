@@ -1,0 +1,70 @@
+{
+  "$comment": "Scrubber vectors: texts the feedback client must accept or refuse.",
+  "accepted": [
+    "no tool returns the package dependency graph for a solution",
+    "find_code ranks test files above the implementation, so the first result is rarely the right one",
+    "the workspace load reports progress but never an estimate for a large solution",
+    "нет инструмента, который возвращает граф зависимостей",
+    "praise: the cascade impact output saved a long review",
+    "the input/output buffering makes the timing hard to read",
+    "this affects TypeScript/JavaScript projects and/or mixed solutions",
+    "the C#/.NET workspace loads twice",
+    "roughly 2/3 of calls return nothing",
+    "the .NET workspace loads twice",
+    "this happens with .NET 10 and later",
+    "the timeout setting seems to be ignored",
+    "the output is split by a ---------------------------------------- divider",
+    "roughly 40 percent of calls return nothing useful",
+    "claude-code 2.1.0",
+    "claude-opus-5"
+  ],
+  "refused": [
+    { "value": "failure occurs in src/private/customer.txt", "reason": "path" },
+    { "value": "views/page.vue is never indexed", "reason": "path" },
+    { "value": "README.md is not picked up", "reason": "path" },
+    { "value": "breaks for app/models/order", "reason": "path" },
+    { "value": "cannot read config\\local\\settings", "reason": "path" },
+    { "value": "crashes on C:\\Users\\dev\\app\\Program.cs", "reason": "path" },
+    { "value": "fails for /home/dev/src/main.rs", "reason": "path" },
+    { "value": "cannot read ./config/settings.json", "reason": "path" },
+    { "value": "breaks on ~/projects/api", "reason": "path" },
+    { "value": "OrderService.cs is never indexed", "reason": "path" },
+    { "value": "the configuration in .env does not load", "reason": "path" },
+    { "value": ".gitignore entries are ignored by the indexer", "reason": "path" },
+    { "value": "the .eslintrc settings are not read", "reason": "path" },
+    { "value": "crashes on README.md\u3092", "reason": "path" },
+    { "value": "\u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f API_KEY=abcd1234", "reason": "secret" },
+    { "value": "token ghp_abcdefghijklmnopqrstuvwxyz0123456789", "reason": "secret" },
+    { "value": "set api_key=abcd1234", "reason": "secret" },
+    { "value": "bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0", "reason": "secret" },
+    { "value": "-----BEGIN RSA PRIVATE KEY-----", "reason": "secret" },
+    { "value": "   at Glider.Server.Handle(String x)", "reason": "stack-trace" },
+    { "value": "NullReferenceException: object reference not set", "reason": "stack-trace" },
+    { "value": "Traceback (most recent call last)", "reason": "stack-trace" },
+    { "value": "userEmail = customer.Email;", "reason": "code" },
+    { "value": "count = items.length;", "reason": "code" },
+    { "value": "if (x == y) { doThing(); }", "reason": "code" },
+    { "value": "if (ready) return value;", "reason": "code" },
+    { "value": "public async Task<int> Handle(Request r) { return 1; }", "reason": "code" },
+    { "value": "const x = items.map(i => i.id);", "reason": "code" },
+    { "value": "<div class=\"result\">{value}</div>", "reason": "code" }
+  ],
+  "fields": [
+    {
+      "fields": [
+        { "field": "message", "value": "the tool returns nothing useful" },
+        { "field": "harness", "value": "C:\\Users\\dev\\agent.exe" }
+      ],
+      "reason": "path",
+      "field": "harness"
+    },
+    {
+      "fields": [
+        { "field": "message", "value": "fine text" },
+        { "field": "model", "value": "ghp_abcdefghijklmnopqrstuvwxyz0123456789" }
+      ],
+      "reason": "secret",
+      "field": "model"
+    }
+  ]
+}

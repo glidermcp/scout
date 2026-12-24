@@ -1,0 +1,29 @@
+[package]
+name = "scout-semantic"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Scout semantic tier: embedding search behind the find surface, over the scout-retrieval spine"
+
+[dependencies]
+# Depends DOWN onto the shared retrieval spine (embedder + flat vector index +
+# line-window chunker) and scout-core (SemanticConfig) only — never sideways
+# onto another tier crate (the layering rule, scout-architecture.md). The
+# structural-boundary chunker (B4.4) is composed as plain data at the server
+# layer, so scout-semantic never depends on scout-structural.
+scout-retrieval.workspace = true
+scout-core.workspace = true
+dirs.workspace = true         # ~/.glidermcp/embed-cache/ resolution (resolve_cache_dir)
+serde.workspace = true        # ChunkMeta is the persisted FlatIndex payload
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+default = []
+# Forwards to the retrieval spine's Metal backend. See scout-retrieval/Cargo.toml
+# for why this is a feature and not a target-gated dependency table.
+metal = ["scout-retrieval/metal"]
